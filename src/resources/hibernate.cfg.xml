@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declara que este é um arquivo XML e define a codificação como UTF-8.
+     UTF-8 permite usar acentos e caracteres especiais sem problemas -->
+
+<!DOCTYPE hibernate-configuration SYSTEM
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<!-- Declara o DTD do Hibernate para validar a estrutura do arquivo.
+     Garante que todos os elementos como <session-factory> e <property> estão corretos -->
+
+<hibernate-configuration>
+    <!-- Elemento raiz que encapsula toda a configuração do Hibernate -->
+
+    <session-factory>
+        <!-- Define uma "fábrica de sessões", que é responsável por criar conexões com o banco -->
+
+        <!-- Dialeto SQL do banco -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <!-- Explica ao Hibernate como gerar SQL específico para o tipo de banco (MySQL, PostgreSQL, etc.) -->
+
+        <!-- Driver JDBC -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <!-- Informa qual driver JDBC o Hibernate deve usar para se conectar ao banco -->
+
+        <!-- URL de conexão -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/CARRO</property>
+        <!-- URL do banco: host, porta e nome da base de dados -->
+
+        <!-- Usuário e senha do banco -->
+        <property name="hibernate.connection.username">admin_chevrolet</property>
+        <property name="hibernate.connection.password">presidente123</property>
+        <!-- Credenciais para acessar o banco -->
+
+        <!-- Mostra as queries no console -->
+        <property name="hibernate.show_sql">true</property>
+        <!-- Define se o Hibernate deve imprimir os comandos SQL que ele executa, útil para debug -->
+
+        <!-- Atualiza/cria tabelas automaticamente -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <!-- Define como o Hibernate trata o schema do banco:
+             - create → cria todas as tabelas do zero
+             - update → atualiza tabelas existentes sem perder dados
+             - validate → só valida se tabelas existem
+             - none → não faz nada -->
+
+        <!-- Aponta para o mapeamento da classe Carro -->
+        <mapping resource="Carro.hbm.xml"/>
+        <!-- Diz ao Hibernate onde encontrar o arquivo .hbm.xml que mapeia a classe Carro para a tabela CARRO -->
+
+    </session-factory>
+</hibernate-configuration>
